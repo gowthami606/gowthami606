@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gowthami | Portfolio</title>
+  <style>
+    /* Reset & basics */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7f8;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #1e90ff;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      font-weight: 600;
+    }
+    nav .logo {
+      font-size: 1.5rem;
+      color: #1e90ff;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      font-size: 1rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      border-color: #1e90ff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      scroll-margin-top: 80px; /* for sticky nav offset */
+    }
+
+    /* Home Section */
+    #home {
+      background: linear-gradient(135deg, #1e90ff 0%, #00bfff 100%);
+      color: white;
+      text-align: center;
+      padding: 8rem 1rem 6rem;
+      clip-path: polygon(0 0, 100% 0, 100% 80%, 0% 100%);
+    }
+    #home h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+    }
+    #home p {
+      font-size: 1.25rem;
+      font-weight: 300;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    #home .btn-primary {
+      background: white;
+      color: #1e90ff;
+      padding: 0.75rem 2rem;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+    #home .btn-primary:hover {
+      background: #1e90ff;
+      color: white;
+    }
+
+    /* About Section */
+    #about {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgb(0 0 0 / 0.1);
+      padding: 3rem 2rem;
+      line-height: 1.6;
+    }
+    #about h2 {
+      color: #1e90ff;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    #about p {
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    /* Skills Section */
+    #skills {
+      padding-top: 2rem;
+    }
+    #skills h2 {
+      color: #1e90ff;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 2rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .skill-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(30, 144, 255, 0.1);
+      text-align: center;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .skill-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 25px rgba(30, 144, 255, 0.3);
+    }
+
+    /* Projects Section */
+    #projects {
+      background: white;
+      padding: 3rem 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgb(0 0 0 / 0.1);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    #projects h2 {
+      color: #1e90ff;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 2rem;
+    }
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgb(30 144 255 / 0.1);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 30px rgba(30, 144, 255, 0.25);
+    }
+    .project-card h3 {
+      margin-top: 0;
+      color: #1e90ff;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .project-card p {
+      flex-grow: 1;
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .project-card a {
+      align-self: flex-start;
+      font-weight: 600;
+      color: #1e90ff;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    .project-card a:hover {
+      border-color: #1e90ff;
+    }
+
+    /* Contact Section */
+    #contact {
+      padding: 3rem 2rem;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgb(0 0 0 / 0.1);
+    }
+    #contact h2 {
+      text-align: center;
+      color: #1e90ff;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 2rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    input, textarea {
+      padding: 0.75rem 1rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #1e90ff;
+      box-shadow: 0 0 8px rgba(30,144,255,0.3);
+    }
+    textarea {
+      min-height: 120px;
+    }
+    button[type="submit"] {
+      background: #1e90ff;
+      color: white;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+      align-self: center;
+      width: 150px;
+    }
+    button[type="submit"]:hover {
+      background: #005fbb;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+      color: #888;
+      border-top: 1px solid #eee;
+      margin-top: 4rem;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 1rem;
+      }
+      #home h1 {
+        font-size: 2.25rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Gowthami</div>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" aria-label="Home section">
+    <div class="container">
+      <h1>Hello, I'm gowthami pogula</h1>
+      <p>A passionate web developer crafting beautiful and performant websites with a focus on modern UI/UX design.</p>
+      <a href="#about" class="btn-primary" aria-label="Learn more about Gowthami">Learn More</a>
+    </div>
+  </section>
+
+  <section id="about" aria-label="About section">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        I'm Gowthami, a dedicated web developer with a knack for creating clean, responsive, and user-friendly websites. 
+        I love exploring new technologies and constantly improving my skills to deliver the best digital experiences. 
+        When I'm not coding, you can find me reading tech blogs or experimenting with design tools.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills" aria-label="Skills section">
+    <div class="container">
+      <h2>My Skills</h2>
+      <div class="skills-grid" role="list">
+        <div class="skill-card" role="listitem">HTML5</div>
+        <div class="skill-card" role="listitem">CSS3</div>
+        <div class="skill-card" role="listitem">JavaScript (ES6+)</div>
+        <div class="skill-card" role="listitem">Responsive Design</div>
+        <div class="skill-card" role="listitem">CSS Grid & Flexbox</div>
+        <div class="skill-card" role="listitem">Sass</div>
+        <div class="skill-card" role="listitem">Git & GitHub</div>
+        <div class="skill-card" role="listitem">Basic React</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-label="Projects section">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="project-list">
+        <div class="project-card">
+          <h3>Personal Portfolio Website</h3>
+          <p>A fully responsive portfolio showcasing my skills, projects, and contact information using HTML, CSS, and vanilla JavaScript.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="View Personal Portfolio Website project">View Project</a>
+        </div>
+        <div class="project-card">
+          <h3>Todo List App</h3>
+          <p>A simple and clean todo list app with features like adding, deleting, and marking tasks as completed, built with JavaScript.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="View Todo List App project">View Project</a>
+        </div>
+        <div class="project-card">
+          <h3>Responsive Blog Layout</h3>
+          <p>Designed a responsive blog template using CSS Grid and Flexbox to provide a seamless reading experience across devices.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="View Responsive Blog Layout project">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact section">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <form action="mailto:gowthami@example.com" method="POST" enctype="text/plain" aria-label="Contact form">
+        <input type="text" name="name" placeholder="Your Name" required aria-required="true" />
+        <input type="email" name="email" placeholder="Your Email" required aria-required="true" />
+        <textarea name="message" placeholder="Your Message" required aria-required="true"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Gowthami. All rights reserved.
+  </footer>
+
+  <script>
+    // Highlight nav item on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav ul li a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 90;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
